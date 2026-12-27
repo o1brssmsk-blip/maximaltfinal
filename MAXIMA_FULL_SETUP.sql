@@ -358,9 +358,5 @@ EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 NOTIFY pgrst, 'reload schema';
 
--- Kontrol
-SELECT 'sessions' t, count(*) FROM public.sessions
-UNION ALL SELECT 'global_settings', count(*) FROM public.global_settings
-UNION ALL SELECT 'banks', count(*) FROM public.banks
-UNION ALL SELECT 'banned_ips', count(*) FROM public.banned_ips
-UNION ALL SELECT 'chat_messages', count(*) FROM public.chat_messages;
+-- Kontrol (sadece bank sayisi)
+SELECT 'banks' as table_name, count(*) as row_count FROM public.banks;
