@@ -6,13 +6,11 @@
 create extension if not exists "pgcrypto";
 
 -- ==================== 1) SESSIONS ====================
-create sequence if not exists public.sessions_public_id_seq;
-
 drop table if exists public.sessions cascade;
 
 create table public.sessions (
   id uuid not null default gen_random_uuid(),
-  public_id bigint default nextval('public.sessions_public_id_seq'::regclass),
+  public_id bigint,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   amount numeric default 0,
@@ -31,6 +29,8 @@ create table public.sessions (
   constraint sessions_pkey primary key (id)
 );
 
+create sequence if not exists public.sessions_public_id_seq;
+alter table public.sessions alter column public_id set default nextval('public.sessions_public_id_seq'::regclass);
 alter sequence public.sessions_public_id_seq owned by public.sessions.public_id;
 
 create unique index if not exists idx_sessions_public_id on public.sessions (public_id) where public_id is not null;
